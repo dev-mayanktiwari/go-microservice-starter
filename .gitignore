@@ -1,6 +1,5 @@
-# If you prefer the allow list template instead of the deny list, see community template:
-# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
-#
+# Go Microservices Project - Git Ignore
+
 # Binaries for programs and plugins
 *.exe
 *.exe~
@@ -11,23 +10,96 @@
 # Test binary, built with `go test -c`
 *.test
 
-# Code coverage profiles and other test artifacts
+# Output of the go coverage tool
 *.out
 coverage.*
 *.coverprofile
 profile.cov
 
-# Dependency directories (remove the comment below to include it)
-# vendor/
+# Dependency directories
+vendor/
 
-# Go workspace file
+# Go workspace files (keep these for development)
 go.work
 go.work.sum
 
-# env file
-.env
+# Built service binaries
+services/*/bin/
+services/*/main
 
-# Editor/IDE
-# .idea/
-# .vscode/
+# Environment files
+.env
+.env.local
+.env.production
+.env.staging
+
+# Database data (when running locally)
+data/
+*.db
+*.sqlite
+
+# Logs
+*.log
+logs/
+
+# Docker
+.dockerignore
+
+# Editor/IDE files
+.idea/
+.vscode/
 .claude/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Node.js (for frontend)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/dist/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# Frontend environment
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# TypeScript
+frontend/*.tsbuildinfo
+
+# Generated files (optional - you might want to commit these)
+# services/*/proto/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Test artifacts
+testdata/
+__debug_bin
+
+# Kubernetes secrets (never commit these!)
+k8s/secrets/
+k8s/**/secret.yaml
+k8s/**/*secret*.yaml
+
+# Docker compose override files
+docker-compose.override.yml
+docker-compose.*.yml
+
+# Local development tools
+.air.toml
