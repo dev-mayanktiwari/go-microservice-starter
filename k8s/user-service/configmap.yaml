@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: user-service-config
+data:
+  USER_SERVICE_PORT: "50051"
+  USER_SERVICE_DB_HOST: "user-postgres"
+  USER_SERVICE_DB_PORT: "5432"
+  USER_SERVICE_DB_USER: "postgres"
+  USER_SERVICE_DB_PASSWORD: "postgres"
+  USER_SERVICE_DB_NAME: "user_db"
+  USER_SERVICE_DB_SSLMODE: "disable"

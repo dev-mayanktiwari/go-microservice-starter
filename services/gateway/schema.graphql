@@ -1,0 +1,101 @@
+scalar Time
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  phone: String!
+  createdAt: Time!
+  updatedAt: Time!
+}
+
+type Product {
+  id: ID!
+  name: String!
+  description: String!
+  price: Float!
+  category: String!
+  stockQuantity: Int!
+  createdAt: Time!
+  updatedAt: Time!
+}
+
+type OrderItem {
+  productId: ID!
+  productName: String!
+  quantity: Int!
+  price: Float!
+  subtotal: Float!
+}
+
+type Order {
+  id: ID!
+  userId: ID!
+  items: [OrderItem!]!
+  totalAmount: Float!
+  status: String!
+  createdAt: Time!
+  updatedAt: Time!
+}
+
+input CreateUserInput {
+  name: String!
+  email: String!
+  phone: String!
+}
+
+input UpdateUserInput {
+  name: String
+  email: String
+  phone: String
+}
+
+input CreateProductInput {
+  name: String!
+  description: String!
+  price: Float!
+  category: String!
+  stockQuantity: Int!
+}
+
+input UpdateProductInput {
+  name: String
+  description: String
+  price: Float
+  category: String
+  stockQuantity: Int
+}
+
+input CreateOrderItemInput {
+  productId: ID!
+  quantity: Int!
+  price: Float!
+}
+
+input CreateOrderInput {
+  userId: ID!
+  items: [CreateOrderItemInput!]!
+}
+
+type Query {
+  user(id: ID!): User
+  users(limit: Int, offset: Int): [User!]!
+  product(id: ID!): Product
+  products(limit: Int, offset: Int, category: String): [Product!]!
+  order(id: ID!): Order
+  orders(userId: ID, limit: Int, offset: Int, status: String): [Order!]!
+}
+
+type Mutation {
+  createUser(input: CreateUserInput!): User!
+  updateUser(id: ID!, input: UpdateUserInput!): User!
+  deleteUser(id: ID!): Boolean!
+  
+  createProduct(input: CreateProductInput!): Product!
+  updateProduct(id: ID!, input: UpdateProductInput!): Product!
+  deleteProduct(id: ID!): Boolean!
+  
+  createOrder(input: CreateOrderInput!): Order!
+  updateOrderStatus(id: ID!, status: String!): Order!
+  cancelOrder(id: ID!): Boolean!
+}

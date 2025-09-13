@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+package product;
+
+option go_package = "github.com/product-service/proto/product";
+
+import "google/protobuf/timestamp.proto";
+
+service ProductService {
+    rpc CreateProduct(CreateProductRequest) returns (CreateProductResponse);
+    rpc GetProduct(GetProductRequest) returns (GetProductResponse);
+    rpc ListProducts(ListProductsRequest) returns (ListProductsResponse);
+    rpc UpdateProduct(UpdateProductRequest) returns (UpdateProductResponse);
+    rpc DeleteProduct(DeleteProductRequest) returns (DeleteProductResponse);
+}
+
+message Product {
+    uint32 id = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+    string category = 5;
+    uint32 stock_quantity = 6;
+    google.protobuf.Timestamp created_at = 7;
+    google.protobuf.Timestamp updated_at = 8;
+}
+
+message CreateProductRequest {
+    string name = 1;
+    string description = 2;
+    double price = 3;
+    string category = 4;
+    uint32 stock_quantity = 5;
+}
+
+message CreateProductResponse {
+    Product product = 1;
+    string message = 2;
+}
+
+message GetProductRequest {
+    uint32 id = 1;
+}
+
+message GetProductResponse {
+    Product product = 1;
+}
+
+message ListProductsRequest {
+    uint32 limit = 1;
+    uint32 offset = 2;
+    string category = 3;
+}
+
+message ListProductsResponse {
+    repeated Product products = 1;
+    uint32 total = 2;
+}
+
+message UpdateProductRequest {
+    uint32 id = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+    string category = 5;
+    uint32 stock_quantity = 6;
+}
+
+message UpdateProductResponse {
+    Product product = 1;
+    string message = 2;
+}
+
+message DeleteProductRequest {
+    uint32 id = 1;
+}
+
+message DeleteProductResponse {
+    string message = 1;
+}
